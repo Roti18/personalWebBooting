@@ -10,6 +10,9 @@
 !.yarn/releases
 !.yarn/versions
 
+# data asli sebelum dirapikan
+/backup/
+
 # testing
 /coverage
 

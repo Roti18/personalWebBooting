@@ -18,9 +18,6 @@ export type Mahasiswa = {
   no: string;
 };
 
-const kapital = (teks: string) =>
-  teks.trim().toLowerCase().replace(/(^|[\s.])\S/g, (huruf) => huruf.toUpperCase());
-
 // Foto diunduh lewat `npm run foto`. Yang tautannya mati tidak punya file.
 const cariFoto = (jenis: "selfie" | "formal" | "hp", nim: string) => {
   const file = `/foto/${jenis}/${nim}.webp`;
@@ -32,7 +29,7 @@ const unik = new Map([...data].reverse().map((mhs) => [mhs.nim, mhs]));
 
 export const mahasiswa: Mahasiswa[] = [...unik.values()]
   .map((mhs) => ({
-    nama: kapital(mhs.nama),
+    nama: mhs.nama,
     nim: mhs.nim,
     kelompok: mhs.kelompok,
     selfie: cariFoto("selfie", mhs.nim),
