@@ -1,6 +1,7 @@
 import foto from "@/app/me.webp";
 
 const sosial = [
+  { label: "Portofolio", href: "https://rynds.my.id" },
   { label: "GitHub", href: "https://github.com/Roti18" },
   {
     label: "LinkedIn",
