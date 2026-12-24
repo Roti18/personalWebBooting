@@ -1,7 +1,7 @@
 // Unduh foto di data.json ke public/foto/ sebagai WebP kecil. Jalankan: npm run foto
 // Foto yang sudah ada dilewati. Hapus filenya kalau ingin diunduh ulang.
 import { existsSync } from "node:fs";
-import { mkdir, readFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import sharp from "sharp";
 
 const data = JSON.parse(await readFile("src/data/data.json", "utf8"));
@@ -63,3 +63,13 @@ for (const nim of new Set(data.map((mhs) => mhs.nim))) {
     .webp({ quality: 70 })
     .toFile(file);
 }
+
+// Versi mini yang tampil buram selama foto aslinya dimuat.
+const buram = {};
+for (const nim of [...new Set(data.map((mhs) => mhs.nim))].sort()) {
+  const file = `public/foto/hp/${nim}.webp`;
+  if (!existsSync(file)) continue;
+  const mini = await sharp(file).resize(16, 20).blur(1.6).webp({ quality: 30 }).toBuffer();
+  buram[nim] = mini.toString("base64");
+}
+await writeFile("src/data/buram.json", JSON.stringify(buram, null, 2) + "\n");

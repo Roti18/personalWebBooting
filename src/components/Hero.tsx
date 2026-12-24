@@ -23,7 +23,7 @@ export default function Hero({ data }: { data: Mahasiswa[] }) {
       </div>
       {wajah.map((mhs) => (
         <div key={mhs.nim} data-masuk="foto" className="group">
-          <Foto src={mhs.selfie} srcHp={mhs.hp} nama={mhs.nama} segera />
+          <Foto src={mhs.selfie} srcHp={mhs.hp} buram={mhs.buram} nama={mhs.nama} segera />
         </div>
       ))}
     </header>

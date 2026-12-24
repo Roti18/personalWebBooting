@@ -11,7 +11,12 @@ export default function MahasiswaCard({ mhs, onBuka }: Props) {
         onClick={() => onBuka(mhs)}
         className="group block w-full rounded-lg text-left -outline-offset-2"
       >
-        <Foto src={mhs.selfie ?? mhs.formal} srcHp={mhs.hp} nama={mhs.nama} />
+        <Foto
+          src={mhs.selfie ?? mhs.formal}
+          srcHp={mhs.hp}
+          buram={mhs.buram}
+          nama={mhs.nama}
+        />
         <span className="mt-2.5 block leading-snug font-medium">{mhs.nama}</span>
         <span className="block text-sm text-abu">Kelompok {mhs.kelompok}</span>
       </button>

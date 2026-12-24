@@ -1,10 +1,27 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 
 const contohCari = ["Cari nama temanmu", "Cari Zamroni", "Cari 240411100085"];
+
+const jeda = (ms: number) => new Promise((selesai) => setTimeout(selesai, ms));
+
+// Selesai saat semua foto hero siap, paling lama 4 detik sejak halaman dibuka,
+// supaya internet lambat tidak menahan orang.
+function tungguFoto(saatMaju: (bagian: number) => void) {
+  const foto = [...document.querySelectorAll<HTMLImageElement>("header img")];
+  let siap = 0;
+  const semua = foto.map((img) =>
+    img
+      .decode()
+      .catch(() => {})
+      .then(() => saatMaju(++siap / foto.length))
+  );
+  // Minimal 0,7 detik, supaya layar pembuka tidak cuma berkedip.
+  return Promise.race([Promise.all([...semua, jeda(700)]), jeda(4000 - performance.now())]);
+}
 
 // Hanya untuk layar lebar, jadi HP tidak ikut mengunduh GSAP.
 async function animasi() {
@@ -49,11 +66,27 @@ async function animasi() {
   input.addEventListener("blur", () => ketikan.play());
 }
 
+/** Layar pembuka, scroll halus, dan animasi hero. */
 export default function Gerak() {
-  useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const garis = useRef<HTMLSpanElement>(null);
 
+  useEffect(() => {
+    const diam = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const layarLebar = matchMedia("(min-width: 64rem)").matches;
+    const beranimasi = layarLebar && !diam;
+    // Diunduh selagi menunggu foto, supaya hero langsung bergerak.
+    if (beranimasi) import("gsap").catch(() => {});
+
+    tungguFoto((bagian) => {
+      if (garis.current) garis.current.style.transform = `scaleX(${bagian})`;
+    }).then(() => {
+      document.documentElement.dataset.terbuka = "";
+      // Lewat 6 detik, CSS sudah membuka halaman. Jangan diulang dari awal.
+      if (beranimasi && performance.now() < 6000) animasi();
+    });
+
+    if (diam) return;
+
     let lenis: Lenis | undefined;
     // Makin besar lerp (0 sampai 1), makin ringan.
     const nyalakan = () => {
@@ -62,7 +95,6 @@ export default function Gerak() {
 
     if (layarLebar) {
       nyalakan();
-      animasi();
     } else {
       // Di layar kecil hanya untuk roda mouse. Usapan jari memakai scroll asli HP,
       // karena digerakkan lewat JavaScript terasa berat dan patah-patah.
@@ -75,5 +107,15 @@ export default function Gerak() {
     };
   }, []);
 
-  return null;
+  return (
+    <div id="pembuka" role="status" aria-label="Memuat foto">
+      <span className="text-3xl font-medium tracking-tight">Angkatan 24</span>
+      <span className="h-0.5 w-40 overflow-hidden rounded-full bg-kotak">
+        <span
+          ref={garis}
+          className="block size-full origin-left [transform:scaleX(0)] bg-tinta transition-transform duration-300"
+        />
+      </span>
+    </div>
+  );
 }

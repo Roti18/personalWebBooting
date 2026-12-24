@@ -1,4 +1,5 @@
 import { existsSync } from "node:fs";
+import buram from "./buram.json";
 import data from "./data.json";
 
 export type Mahasiswa = {
@@ -9,6 +10,8 @@ export type Mahasiswa = {
   formal: string | null;
   /** Foto kartu untuk HP: kecil dan sudah hitam-putih. */
   hp: string | null;
+  /** Versi mini yang tampil buram selama foto dimuat. */
+  buram: string | null;
   web: string | null;
   alamat: string;
   ttl: string;
@@ -35,6 +38,7 @@ export const mahasiswa: Mahasiswa[] = [...unik.values()]
     selfie: cariFoto("selfie", mhs.nim),
     formal: cariFoto("formal", mhs.nim),
     hp: cariFoto("hp", mhs.nim),
+    buram: (buram as Record<string, string>)[mhs.nim] ?? null,
     web: /^https?:\/\//.test(mhs.web ?? "") ? mhs.web : null,
     alamat: mhs.alamat,
     ttl: mhs.ttl,

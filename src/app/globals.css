@@ -56,6 +56,56 @@
   }
 }
 
+/* Layar pembuka, sampai Gerak.tsx memberi tanda data-terbuka.
+   Kalau JavaScript gagal dimuat, terbuka sendiri setelah 6 detik. */
+#pembuka {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.25rem;
+  background: var(--color-kertas);
+  transition:
+    opacity 0.5s ease-out,
+    visibility 0.5s;
+  animation: buka 0s 6s forwards;
+
+  html[data-terbuka] & {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  @media (scripting: none) {
+    display: none;
+  }
+}
+
+@keyframes buka {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* Foto muncul dari versi buramnya: menajam sambil mengecil ke ukuran asli.
+   Hanya opacity dan transform, supaya tetap ringan di HP. */
+@utility buka-foto {
+  @media (scripting: enabled) {
+    &:not([data-siap]),
+    html:not([data-terbuka]) & {
+      opacity: 0;
+      transform: scale(1.15);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      opacity 0.5s ease-out,
+      transform 0.9s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+}
+
 /* Kartu di luar layar tidak dirender sampai hampir terlihat.
    Tidak dipakai di HP, karena kartu jadi telat muncul saat digeser cepat. */
 @utility tunda-render {
@@ -66,11 +116,11 @@
 }
 
 /* Sembunyikan isi hero sampai GSAP mulai, supaya tidak berkedip.
-   Kalau JavaScript gagal dimuat, isinya tetap muncul setelah 3 detik. */
+   Kalau JavaScript gagal dimuat, isinya tetap muncul setelah 6 detik. */
 @media (scripting: enabled) and (width >= 64rem) and (prefers-reduced-motion: no-preference) {
   [data-masuk] {
     visibility: hidden;
-    animation: tampil 0s 3s forwards;
+    animation: tampil 0s 6s forwards;
   }
 }
 

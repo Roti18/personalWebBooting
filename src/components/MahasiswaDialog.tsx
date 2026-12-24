@@ -16,8 +16,8 @@ export default function MahasiswaDialog({ mhs, ref }: Props) {
     >
       {mhs && (
         <div className="grid grid-cols-2 gap-3 p-3 sm:grid-cols-[1fr_1fr_1.35fr] sm:p-4">
-          <Foto src={mhs.selfie} nama={mhs.nama} berwarna />
-          <Foto src={mhs.formal} nama={mhs.nama} berwarna />
+          <Foto src={mhs.selfie} buram={mhs.buram} nama={mhs.nama} berwarna />
+          <Foto src={mhs.formal} buram={mhs.buram} nama={mhs.nama} berwarna />
           <div className="col-span-2 flex flex-col gap-6 p-2 sm:col-span-1 sm:pl-5">
             <h3 id="dialog-nama" className="text-3xl break-words">
               {mhs.nama}
