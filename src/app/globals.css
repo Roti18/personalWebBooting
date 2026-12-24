@@ -11,12 +11,13 @@
 @layer base {
   html {
     color-scheme: light;
+    /* Selalu disediakan, supaya halaman tidak loncat saat scrollbar dikunci atau dilepas. */
+    scrollbar-gutter: stable;
   }
 
   /* Halaman di belakang dialog tidak ikut bergeser. */
   html:has(dialog[open]) {
     overflow: hidden;
-    scrollbar-gutter: stable;
   }
 
   body {
@@ -102,7 +103,7 @@
 @keyframes modal {
   from {
     opacity: 0;
-    transform: translateY(24px) scale(0.97);
+    transform: translateY(16px);
   }
 }
 

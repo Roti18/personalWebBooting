@@ -66,7 +66,7 @@ async function animasi() {
   input.addEventListener("blur", () => ketikan.play());
 }
 
-/** Isi modal muncul bergantian, tipis saja. Di HP geraknya memakai CSS (lihat globals.css). */
+/** Modal naik tipis, lalu isinya memudar masuk. Tanpa scale, karena membuat teks bergetar. Di HP geraknya memakai CSS (lihat globals.css). */
 export async function animasiModal(dialog: HTMLDialogElement) {
   if (!matchMedia("(min-width: 64rem) and (prefers-reduced-motion: no-preference)").matches) return;
   const { default: gsap } = await import("gsap");
@@ -75,11 +75,11 @@ export async function animasiModal(dialog: HTMLDialogElement) {
     .timeline({
       defaults: { ease: "power3.out", overwrite: true, clearProps: "transform,opacity" },
     })
-    .fromTo(dialog, { y: 24, scale: 0.97, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.45 })
+    .fromTo(dialog, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45 })
     .fromTo(
       dialog.querySelectorAll("h3, dl, form"),
-      { y: 12, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.4, stagger: 0.06 },
+      { opacity: 0 },
+      { opacity: 1, duration: 0.4, stagger: 0.06 },
       0.12
     );
 }
