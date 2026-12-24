@@ -7,8 +7,7 @@ const sosial = [
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/moch-zamroni-fahreza-b158a11b1",
   },
-  { label: "Instagram", href: "https://www.instagram.com/roti.co.id" },
-  { label: "Facebook", href: "https://www.facebook.com/share/8SBf7pBEMKR9MYu8/" },
+  { label: "Instagram", href: "https://www.instagram.com/roti.enc" },
 ];
 
 export default function Profile() {
