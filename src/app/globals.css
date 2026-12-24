@@ -88,21 +88,18 @@
   }
 }
 
-/* Foto muncul dari versi buramnya: menajam sambil mengecil ke ukuran asli.
-   Hanya opacity dan transform, supaya tetap ringan di HP. */
+/* Foto menajam dari versi buramnya, tanpa gerak.
+   Hanya opacity, supaya tetap ringan di HP. */
 @utility buka-foto {
   @media (scripting: enabled) {
     &:not([data-siap]),
     html:not([data-terbuka]) & {
       opacity: 0;
-      transform: scale(1.15);
     }
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    transition:
-      opacity 0.5s ease-out,
-      transform 0.9s cubic-bezier(0.32, 0.72, 0, 1);
+    transition: opacity 0.6s ease-out;
   }
 }
 

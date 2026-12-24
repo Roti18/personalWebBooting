@@ -19,8 +19,8 @@ function tungguFoto(saatMaju: (bagian: number) => void) {
       .catch(() => {})
       .then(() => saatMaju(++siap / foto.length))
   );
-  // Minimal 0,7 detik, supaya layar pembuka tidak cuma berkedip.
-  return Promise.race([Promise.all([...semua, jeda(700)]), jeda(4000 - performance.now())]);
+  // Minimal 1,5 detik, supaya tulisan di layar pembuka sempat dibaca.
+  return Promise.race([Promise.all([...semua, jeda(1500 - performance.now())]), jeda(4000 - performance.now())]);
 }
 
 // Hanya untuk layar lebar, jadi HP tidak ikut mengunduh GSAP.
@@ -109,7 +109,14 @@ export default function Gerak() {
 
   return (
     <div id="pembuka" role="status" aria-label="Memuat foto">
-      <span className="text-3xl font-medium tracking-tight">Angkatan 24</span>
+      <p className="text-center text-lg leading-snug text-abu">
+        <span className="mb-3 block text-5xl font-medium tracking-tight text-tinta">
+          Angkatan 24
+        </span>
+        Teknik Informatika
+        <br />
+        Universitas Trunojoyo Madura
+      </p>
       <span className="h-0.5 w-40 overflow-hidden rounded-full bg-kotak">
         <span
           ref={garis}
