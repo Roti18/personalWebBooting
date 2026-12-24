@@ -11,6 +11,8 @@ const compat = new FlatCompat({
 
 const eslintConfig = [
   ...compat.extends("next/core-web-vitals", "next/typescript"),
+  // Situs diekspor statis, jadi next/image tidak mengoptimalkan apa pun.
+  { rules: { "@next/next/no-img-element": "off" } },
 ];
 
 export default eslintConfig;

@@ -1,19 +1,13 @@
-// next.config.ts
-
 import type { NextConfig } from "next";
 
-const repo = "personalWebBooting";
-const assetPrefix = `/${repo}/`;
-const basePath = `/${repo}`;
+// Situs memakai domain sendiri (angkatan24.rynds.my.id), jadi dibuka dari akar.
+// Isi "/personalWebBooting" kalau kembali ke roti18.github.io.
+const basePath = "";
 
 const nextConfig: NextConfig = {
   output: "export",
-  assetPrefix: assetPrefix,
-  basePath: basePath,
-  images: {
-    unoptimized: true,
-    domains: ["storageangkatan.netlify.app"],
-  },
+  basePath,
+  env: { BASE_PATH: basePath },
 };
 
 export default nextConfig;

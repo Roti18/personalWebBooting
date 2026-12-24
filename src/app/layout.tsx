@@ -1,13 +1,19 @@
+import type { Metadata, Viewport } from "next";
+import { Instrument_Sans } from "next/font/google";
 import "./globals.css";
 
-export const metadata = {
-  title: "240411100085 | Moch. Zamroni Fahreza",
+const instrument = Instrument_Sans({
+  subsets: ["latin"],
+  variable: "--font-instrument",
+});
+
+export const metadata: Metadata = {
+  title: "Angkatan 24 | Moch. Zamroni Fahreza",
   description:
-    "Web ini dibuat untuk memenuhi tugas Booting & Memory 2024 yaitu website angkatan",
-  icons: {
-    icon: "/globe.svg",
-  },
+    "Direktori mahasiswa Teknik Informatika Universitas Trunojoyo Madura angkatan 2024.",
 };
+
+export const viewport: Viewport = { themeColor: "#f2f3f3" };
 
 export default function RootLayout({
   children,
@@ -15,7 +21,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="id" className={instrument.variable}>
       <body>{children}</body>
     </html>
   );
