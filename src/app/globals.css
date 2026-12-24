@@ -70,8 +70,6 @@
   z-index: 50;
   display: grid;
   place-content: center;
-  justify-items: center;
-  gap: 1.25rem;
   background: var(--color-kertas);
   transition:
     opacity 0.5s ease-out,
@@ -91,6 +89,20 @@
 @keyframes buka {
   to {
     visibility: hidden;
+  }
+}
+
+/* Modal di HP. Di layar lebar memakai GSAP (Gerak.tsx). */
+@media (width < 64rem) and (prefers-reduced-motion: no-preference) {
+  dialog[open] {
+    animation: modal 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@keyframes modal {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
   }
 }
 

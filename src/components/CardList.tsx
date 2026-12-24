@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { animasiModal } from "@/components/Gerak";
 import MahasiswaCard from "@/components/MahasiswaCard";
 import MahasiswaDialog from "@/components/MahasiswaDialog";
 import type { Mahasiswa } from "@/data/mahasiswa";
@@ -41,7 +42,10 @@ export default function CardList({ data }: { data: Mahasiswa[] }) {
 
   const buka = (mhs: Mahasiswa) => {
     setDipilih(mhs);
-    dialogRef.current?.showModal();
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    dialog.showModal();
+    animasiModal(dialog);
   };
 
   return (

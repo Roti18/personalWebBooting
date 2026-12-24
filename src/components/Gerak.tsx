@@ -19,8 +19,8 @@ function tungguFoto(saatMaju: (bagian: number) => void) {
       .catch(() => {})
       .then(() => saatMaju(++siap / foto.length))
   );
-  // Minimal 1,5 detik, supaya tulisan di layar pembuka sempat dibaca.
-  return Promise.race([Promise.all([...semua, jeda(1500 - performance.now())]), jeda(4000 - performance.now())]);
+  // Minimal 0,9 detik, supaya garisnya sempat terlihat terisi.
+  return Promise.race([Promise.all([...semua, jeda(900 - performance.now())]), jeda(4000 - performance.now())]);
 }
 
 // Hanya untuk layar lebar, jadi HP tidak ikut mengunduh GSAP.
@@ -64,6 +64,24 @@ async function animasi() {
     input.placeholder = teksAwal;
   });
   input.addEventListener("blur", () => ketikan.play());
+}
+
+/** Isi modal muncul bergantian, tipis saja. Di HP geraknya memakai CSS (lihat globals.css). */
+export async function animasiModal(dialog: HTMLDialogElement) {
+  if (!matchMedia("(min-width: 64rem) and (prefers-reduced-motion: no-preference)").matches) return;
+  const { default: gsap } = await import("gsap");
+
+  gsap
+    .timeline({
+      defaults: { ease: "power3.out", overwrite: true, clearProps: "transform,opacity" },
+    })
+    .fromTo(dialog, { y: 24, scale: 0.97, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.45 })
+    .fromTo(
+      dialog.querySelectorAll("h3, dl, form"),
+      { y: 12, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.4, stagger: 0.06 },
+      0.12
+    );
 }
 
 /** Layar pembuka, scroll halus, dan animasi hero. */
@@ -110,15 +128,7 @@ export default function Gerak() {
 
   return (
     <div id="pembuka" role="status" aria-label="Memuat foto">
-      <p className="text-center text-lg leading-snug text-abu">
-        <span className="mb-3 block text-5xl font-medium tracking-tight text-tinta">
-          Angkatan 24
-        </span>
-        Teknik Informatika
-        <br />
-        Universitas Trunojoyo Madura
-      </p>
-      <span className="h-0.5 w-40 overflow-hidden rounded-full bg-kotak">
+      <span className="h-1.5 w-[min(70vw,28rem)] overflow-hidden rounded-full bg-kotak">
         <span
           ref={garis}
           className="block size-full origin-left [transform:scaleX(0)] bg-tinta transition-transform duration-300"
