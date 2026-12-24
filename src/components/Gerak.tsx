@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 
-const contohCari = ["Cari nama temanmu", "Cari Zamroni", "Cari 240411100085"];
+const contohCari = ["Cari nama temanmu", "Cari Zamroni", "Cari Sidoarjo", "Cari kelompok 7"];
 
 const jeda = (ms: number) => new Promise((selesai) => setTimeout(selesai, ms));
 
@@ -89,8 +89,9 @@ export default function Gerak() {
 
     let lenis: Lenis | undefined;
     // Makin besar lerp (0 sampai 1), makin ringan.
+    // autoToggle: ikut berhenti saat halaman dikunci oleh dialog.
     const nyalakan = () => {
-      lenis = new Lenis({ autoRaf: true, lerp: layarLebar ? 0.1 : 0.2 });
+      lenis = new Lenis({ autoRaf: true, autoToggle: true, lerp: layarLebar ? 0.1 : 0.2 });
     };
 
     if (layarLebar) {

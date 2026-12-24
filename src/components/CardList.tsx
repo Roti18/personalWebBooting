@@ -8,18 +8,36 @@ import type { Mahasiswa } from "@/data/mahasiswa";
 const SEMUA = 0;
 const kelompokList = [SEMUA, ...Array.from({ length: 12 }, (_, i) => i + 1)];
 
+// Semua data yang tampil di detail ikut dicari.
+// "kelompok 7" dijadikan satu kata, supaya angkanya tidak dicocokkan ke NIM atau telepon.
+const satukanKelompok = (teks: string) => teks.replace(/kelompok\s*(\d+)/g, "kelompok-$1;");
+const semuaData = (mhs: Mahasiswa) =>
+  satukanKelompok(
+    `${mhs.nama} ${mhs.nim} kelompok ${mhs.kelompok} ${mhs.alamat} ${mhs.ttl} ${mhs.no}`.toLowerCase()
+  );
+
 export default function CardList({ data }: { data: Mahasiswa[] }) {
   const [query, setQuery] = useState("");
   const [kelompok, setKelompok] = useState(SEMUA);
   const [dipilih, setDipilih] = useState<Mahasiswa | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const bagianRef = useRef<HTMLElement>(null);
 
-  const kata = query.trim().toLowerCase();
-  const hasil = data.filter(
-    (mhs) =>
-      (kelompok === SEMUA || mhs.kelompok === kelompok) &&
-      (mhs.nama.toLowerCase().includes(kata) || mhs.nim.includes(kata))
-  );
+  const kata = satukanKelompok(query.trim().toLowerCase()).split(/\s+/);
+  const cocok = (teks: string) => kata.every((k) => teks.includes(k));
+  const cocokNama = (mhs: Mahasiswa) => Number(cocok(mhs.nama.toLowerCase()));
+  const hasil = data
+    .filter((mhs) => (kelompok === SEMUA || mhs.kelompok === kelompok) && cocok(semuaData(mhs)))
+    // Yang cocok di nama tampil lebih dulu.
+    .sort((a, b) => cocokNama(b) - cocokNama(a));
+
+  // Mengetik selalu mencari ke semua kelompok, dan hasilnya langsung terlihat dari atas.
+  const cari = (teks: string) => {
+    setQuery(teks);
+    setKelompok(SEMUA);
+    const bagian = bagianRef.current;
+    if (bagian && bagian.getBoundingClientRect().top < 0) bagian.scrollIntoView();
+  };
 
   const buka = (mhs: Mahasiswa) => {
     setDipilih(mhs);
@@ -27,15 +45,15 @@ export default function CardList({ data }: { data: Mahasiswa[] }) {
   };
 
   return (
-    <section>
+    <section ref={bagianRef}>
       <div className="sticky top-0 z-10 -mx-4 flex flex-wrap items-center gap-x-6 border-b border-tinta bg-kertas px-4 pt-2 pb-2 sm:-mx-8 sm:px-8 lg:mx-0 lg:px-0">
         <input
           data-ketik
           type="search"
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Cari nama atau NIM"
-          aria-label="Cari nama atau NIM"
+          onChange={(e) => cari(e.target.value)}
+          placeholder="Cari nama, NIM, atau kota"
+          aria-label="Cari nama, NIM, kelompok, atau kota"
           className="min-w-52 flex-1 py-2 text-xl outline-none placeholder:text-abu"
         />
         <div

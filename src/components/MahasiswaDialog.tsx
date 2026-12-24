@@ -12,7 +12,7 @@ export default function MahasiswaDialog({ mhs, ref }: Props) {
       aria-labelledby="dialog-nama"
       // Klik di luar isi (backdrop) menutup dialog.
       onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}
-      className="m-auto w-[min(58rem,calc(100%-2rem))] rounded-2xl bg-kertas outline-none backdrop:bg-tinta/60"
+      className="m-auto w-[min(58rem,calc(100%-2rem))] overscroll-contain rounded-2xl bg-kertas outline-none backdrop:bg-tinta/60"
     >
       {mhs && (
         <div className="grid grid-cols-2 gap-3 p-3 sm:grid-cols-[1fr_1fr_1.35fr] sm:p-4">
